@@ -4,23 +4,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pokemon Search</title>
+    <title>Pokedex V1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="container">
-        <h1>Pokedex V1</h1>
+    <section id="landingScreen">
+        <div class="pokeball-deco">
+            <div class="pokeball-top"></div>
+            <div class="pokeball-bottom"></div>
+            <div class="pokeball-band"></div>
+            <div class="pokeball-center"></div>
+        </div>
+        <h1 class="landing-title">POKE<span>DEX</span></h1>
+        <p class="landing-sub">Kanto Edition</p>
+        <button id="enterBtn">OPEN POKEDEX</button>
+    </section>
 
-        <input type="text" id="pokemonName" placeholder="Enter Pokemon name">
 
-        <button onclick="getPokemon()">
-            Search that pokemon!
-        </button>
+    <section id="pokedexScreen" class="hidden">
 
-        <div id="pokemonCard"></div>
-    </div>
+        <div class="topBar">
+            <span class="topBarTitle">POKEDEX</span>
+            <span class="topBarCount">151 POKEMON</span>
+        </div>
+
+        <div class="deviceWrapper">
+
+            <div class="leftFlap">
+
+                <div class="lcdBar">
+                    <input type="text" id="pokemonName" placeholder="NAME OR NO." autocomplete="off" spellcheck="false">
+                    <button id="goBtn">GO</button>
+                </div>
+
+                <div class="decoRow">
+                    <button class="blackCircleBtn" tabindex="-1">ID</button>
+                    <button class="greenBtn" tabindex="-1">SELECT</button>
+                </div>
+
+                <div class="dpad">
+                    <button class="dpadBtn up" tabindex="-1">&#9650;</button>
+                    <button class="dpadBtn left" tabindex="-1">&#9664;</button>
+                    <button class="dpadBtn center" tabindex="-1">&#9679;</button>
+                    <button class="dpadBtn right" tabindex="-1">&#9654;</button>
+                    <button class="dpadBtn down" tabindex="-1">&#9660;</button>
+                </div>
+
+                <div class="keyGrid">
+                    <button class="key" tabindex="-1">TYPE</button>
+                    <button class="key" tabindex="-1">MOVE</button>
+                    <button class="key" tabindex="-1">STAT</button>
+                    <button class="key" tabindex="-1">INFO</button>
+                    <button class="key" tabindex="-1">SCAN</button>
+                    <button class="key" tabindex="-1">DATA</button>
+                    <button class="key" tabindex="-1">EVO</button>
+                    <button class="key" tabindex="-1">CRY</button>
+                </div>
+
+                <div class="smallBtnRow">
+                    <button class="whiteSquareBtn" tabindex="-1">ZOOM</button>
+                    <button class="whiteSquareBtn" tabindex="-1">SAVE</button>
+                </div>
+
+                <button class="yellowCircleBtn" tabindex="-1">PWR</button>
+            </div>
+
+            <div class="hinge">
+                <span class="rivet"></span>
+                <span class="rivet"></span>
+                <span class="rivet"></span>
+            </div>
+
+            <div class="rightFlap">
+
+                <div class="lensRow">
+                    <div class="lensOuter">
+                        <div class="lensInner" id="lensInner"></div>
+                    </div>
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+
+                <div class="screen" id="screenInner">
+                    <span class="screenId" id="screenId"></span>
+
+                    <div id="emptyState">
+                        <p>SELECT A POKEMON</p>
+                    </div>
+
+                    <div id="loadingState" class="hidden">
+                        <p>LOADING...</p>
+                    </div>
+
+                    <div id="resultView" class="hidden">
+                        <img id="pokemonImage">
+                        <div id="pokemonCard"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
 
     <script src="script.js"></script>
 </body>
